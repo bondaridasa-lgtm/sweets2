@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumea Dulciurilor</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#3e2723,#5d4037,#8d6e63);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MENIU */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    padding:18px;
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ffe0b2;
+    font-size:20px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:white;
+    transform:scale(1.1);
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:80px;
+    color:#ffe0b2;
+    text-shadow:3px 3px 20px black;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:800px;
+    font-size:24px;
+    color:#fff3e0;
+}
+
+.btn{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#d2691e;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:#ffb74d;
+    color:#3e2723;
+    transform:scale(1.1);
+}
+
+/* SECTIUNI */
+
+section{
+    padding:100px 10%;
+}
+
+section h2{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:50px;
+    color:#ffe0b2;
+}
+
+/* CARDURI */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.5s;
+    backdrop-filter:blur(6px);
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    color:#ffcc80;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.card p{
+    line-height:1.6;
+}
+
+.card button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:30px;
+    background:#ffb74d;
+    color:#3e2723;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card button:hover{
+    transform:scale(1.08);
+}
+
+/* GALERIE */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* TABEL */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(5px);
+}
+
+th,td{
+    padding:20px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+th{
+    background:#6d4c41;
+    color:#ffe0b2;
+}
+
+/* FACT */
+
+.fact{
+    margin-top:40px;
+    background:rgba(255,255,255,0.1);
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    font-size:24px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#2a1a12;
+    color:#d7ccc8;
+}
+
+/* SLIDER */
+
+.slider{
+    position:relative;
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:30px;
+}
+
+.slides{
+    display:flex;
+    transition:1s;
+}
+
+.slides img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+/* ANIMATII */
+
+.fade{
+    animation:fade 2s;
+}
+
+.choco-box{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    margin-bottom:80px;
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:30px;
+    backdrop-filter:blur(5px);
+}
+
+.choco-box img{
+    width:350px;
+    height:250px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.choco-box img:hover{
+    transform:scale(1.05);
+}
+
+.choco-text{
+    flex:1;
+}
+
+.choco-text h3{
+    font-size:38px;
+    color:#ffcc80;
+    margin-bottom:20px;
+}
+
+.choco-text p{
+    font-size:20px;
+    line-height:1.8;
+    color:#fff3e0;
+}
+
+.reverse{
+    flex-direction:row-reverse;
+}
+
+@media(max-width:900px){
+
+    .choco-box,
+    .reverse{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .choco-box img{
+        width:100%;
+    }
+
+}
+.cake-category{
+    margin-bottom:80px;
+}
+
+.cake-category h3{
+    font-size:40px;
+    color:#ffcc80;
+    margin-bottom:35px;
+    text-align:center;
+}
+
+.cake-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.cake-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    backdrop-filter:blur(5px);
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    position:relative;
+}
+
+.cake-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px rgba(255,200,120,0.4);
+}
+
+.cake-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.cake-card:hover img{
+    transform:scale(1.08);
+}
+
+.cake-card h4{
+    color:#ffe0b2;
+    font-size:28px;
+    margin:20px;
+}
+
+.cake-card p{
+    color:#fff3e0;
+    line-height:1.7;
+    margin:0 20px 25px;
+    font-size:18px;
+    .ice-menu{
+    display:flex;
+    flex-direction:column;
+    gap:60px;
+}
+
+}
+
+.ice-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:25px;
+}
+@media(max-width:900px){
+    .ice-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px){
+    .ice-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+.ice-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:25px;
+    text-align:center;
+    transition:0.4s;
+    backdrop-filter:blur(6px);
+}
+
+.ice-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 20px rgba(255,200,120,0.4);
+}
+
+.ice-card img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #ffcc80;
+    display:block;
+    margin:0 auto 15px;
+    background:#333;
+}
+
+.ice-card img:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px rgba(255,200,120,0.5);
+}
+
+.ice-card h3{
+    color:#ffcc80;
+    margin-bottom:10px;
+}
+
+.ice-card p{
+    color:#fff3e0;
+    font-size:16px;
+}
+
+.mascot{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:999;
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-character{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    z-index:999;
+    animation: floaty 4s ease-in-out infinite;
+    pointer-events:none;
+}
+
+.floating-character img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:50%;
+    filter: drop-shadow(0 0 12px rgba(255,200,120,0.5));
+    transition:0.3s;
+}
+
+/* mic efect când treci cu mouse-ul */
+.floating-character:hover img{
+    transform:scale(1.15) rotate(5deg);
+}
+
+.card:hover,
+.cake-card:hover,
+.ice-card:hover {
+  box-shadow: 0 0 25px rgba(255, 200, 120, 0.6);
+  transform: translateY(-8px) scale(1.03);
+  transition: 0.3s;
+}
+
+#goldTrail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.heart {
+  position: absolute;
+  pointer-events: none;
+  font-size: 22px;
+  animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+
+</style>
+</head>
+<div id="home" style="padding-top: 80px; margin-top: -80px;"></div>
+<body>
+    <canvas id="goldTrail"></canvas>
+<div id="heart-bg"></div>
+<!-- MENIU -->
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#ciocolata">Ciocolată</a></li>
+<li><a href="#torturi">Torturi</a></li>
+<li><a href="#inghetata">Înghețată</a></li>
+<li><a href="#music">Galerie</a></li>
+</ul>
+</nav>
+
+<!-- INTRO -->
+
+<div class="hero fade">
+
+<h1 >Lumea Dulciurilor</h1>
+
+<p>
+Dulciurile sunt iubite în întreaga lume. 
+Există multe tipuri de ciocolată, torturi și înghețată,
+fiecare având gusturi și ingrediente diferite.
+</p>
+
+<div class="floating-character">
+    <img src="cute.jpg" alt="character">
+</div>
+
+
+</div>
+</div>
+
+<!-- CARDURI PRINCIPALE -->
+
+<section>
+
+<h2>Categorii Principale</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Ciocolate</h3>
+
+<p>
+Există multe tipuri de torturi cu ciocolată:
+cu ciocolată neagră, albă, caramel sau fructe.
+</p>
+
+<a href="#ciocolata">
+<button>Vezi tipurile</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Diferite Tipuri de Torturi</h3>
+
+<p>
+Torturile pot fi clasice, moderne, cu fructe,
+vanilie, caramel sau biscuiți.
+</p>
+
+<a href="#torturi">
+<button>Vezi tipurile</button>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Diferite Tipuri de Înghețată</h3>
+
+<p>
+Înghețata poate avea arome de ciocolată,
+căpșuni, vanilie sau caramel.
+</p>
+
+<a href="#inghetata">
+<button>Vezi tipurile</button>
+</a>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CIOCOLATA -->
+
+<section id="ciocolata">
+
+<h2>Tipuri de Ciocolată</h2>
+
+<div class="choco-box">
+
+    <img src="black.jpg">
+
+    <div class="choco-text">
+        <h3>Ciocolata neagră</h3>
+
+        <p>
+            Ciocolata neagră este unul dintre cele mai apreciate tipuri de
+            ciocolată datorită conținutului ridicat de cacao. Ea are un gust
+            mai intens și conține mai puțin zahăr decât alte tipuri de
+            ciocolată. Este utilizată frecvent la deserturi, torturi și
+            produse de cofetărie.
+        </p>
+    </div>
+
+</div>
+
+<div class="choco-box reverse">
+
+    <img src="milk.jpg">
+
+    <div class="choco-text">
+        <h3>Ciocolata cu lapte</h3>
+
+        <p>
+            Ciocolata cu lapte este foarte populară datorită gustului dulce
+            și texturii cremoase. În compoziția sa se adaugă lapte praf sau
+            lapte condensat, ceea ce îi oferă un gust mai fin. Este întâlnită
+            în multe batoane și dulciuri comerciale.
+        </p>
+    </div>
+
+</div>
+
+<div class="choco-box">
+
+    <img src="white1.jpg">
+
+    <div class="choco-text">
+        <h3>Ciocolata albă</h3>
+
+        <p>
+            Ciocolata albă este preparată din unt de cacao, zahăr și lapte.
+            Ea nu conține pudră de cacao, ceea ce îi oferă culoarea deschisă.
+            Este utilizată des la decorarea deserturilor și la prepararea
+            prăjiturilor.
+        </p>
+    </div>
+
+</div>
+
+<div class="choco-box reverse">
+
+    <img src="ruby.png">
+
+    <div class="choco-text">
+        <h3>Ciocolata ruby</h3>
+
+        <p>
+            Ciocolata ruby este un tip mai nou de ciocolată, recunoscut
+            pentru culoarea sa natural rozalie. Aceasta are un gust ușor
+            fructat și este folosită mai ales în deserturile moderne și
+            premium.
+        </p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- TORTURI -->
+
+<section id="torturi">
+
+<h2>Tipuri de Torturi</h2>
+
+<!-- 1 -->
+
+<div class="cake-category">
+
+    <h3>🍫 Torturi cu ciocolată</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="brownie.jpg">
+            <h4>Brownie Cake</h4>
+            <p>Tort dens cu multă ciocolată și textură moale.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="mousse.jpg">
+            <h4>Mousse Cake</h4>
+            <p>Tort fin și aerat preparat din mousse de ciocolată.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="lava.jpg">
+            <h4>Lava Cake</h4>
+            <p>Tort mic cu interior lichid de ciocolată.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 2 -->
+
+<div class="cake-category">
+
+    <h3>🍓 Torturi cu fructe</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="cheesecake.jpg">
+            <h4>Cheesecake cu fructe</h4>
+            <p>Desert cremos decorat cu fructe proaspete.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="strawberry.jpg">
+            <h4>Tort de căpșuni</h4>
+            <p>Tort răcoritor cu cremă și căpșuni.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="afine.jpg">
+            <h4>Tort cu afine</h4>
+            <p>Tort dulce-acrișor preparat cu afine.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 3 -->
+
+<div class="cake-category">
+
+    <h3>🎂 Torturi clasice</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="tiramisu.jpg">
+            <h4>Tiramisu</h4>
+            <p>Desert italian preparat cu cafea și mascarpone.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="napoleon.jpg">
+            <h4>Napoleon</h4>
+            <p>Tort format din foi crocante și cremă fină.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="redvelvet.jpg">
+            <h4>Red Velvet</h4>
+            <p>Tort cunoscut pentru culoarea sa roșie intensă.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 4 -->
+
+<div class="cake-category">
+
+    <h3>✨ Torturi moderne</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="glass.jpg">
+            <h4>Mirror Glaze Cake</h4>
+            <p>Tort modern cu glazură lucioasă.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="drip.jpg">
+            <h4>Drip Cake</h4>
+            <p>Tort decorat cu glazură care curge pe margini.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="minimalism.jpg">
+            <h4>Minimalist Cake</h4>
+            <p>Tort simplu și elegant cu decor minimal.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 5 -->
+
+<div class="cake-category">
+
+    <h3>🍮 Torturi cu cremă</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="diplomat.jpg">
+            <h4>Tort diplomat</h4>
+            <p>Tort preparat cu cremă fină și fructe.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="vanilla.jpg">
+            <h4>Tort cu vanilie</h4>
+            <p>Tort dulce cu cremă aromată de vanilie.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="caramel.jpg">
+            <h4>Tort caramel</h4>
+            <p>Tort decorat cu cremă și sos de caramel.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 6 -->
+
+<div class="cake-category">
+
+    <h3>❄️ Torturi reci</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="cheesecakerece.jpg">
+            <h4>Cheesecake rece</h4>
+            <p>Desert fără coacere cu textură fină.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="oreo.jpg">
+            <h4>Tort Oreo</h4>
+            <p>Tort rece preparat cu biscuiți Oreo.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="icecream.jpg">
+            <h4>Tort de înghețată</h4>
+            <p>Combinație între tort și înghețată.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 7 -->
+
+<div class="cake-category">
+
+    <h3>🌰 Torturi cu nuci și alune</h3>
+
+    <div class="cake-grid">
+
+        <div class="cake-card">
+            <img src="ferrero.jpg">
+            <h4>Tort Ferrero</h4>
+            <p>Tort cu ciocolată și alune crocante.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="migdale.jpg">
+            <h4>Tort cu migdale</h4>
+            <p>Tort fin decorat cu migdale.</p>
+        </div>
+
+        <div class="cake-card">
+            <img src="nuci.jpg">
+            <h4>Tort cu nuci</h4>
+            <p>Tort tradițional preparat cu nuci.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 8 -->
+
+<div class="cake-category">
+
+  
+
+</div>
+
+</section>
+```
+
+<!-- INGHETATA -->
+
+<section id="inghetata">
+
+<h2>Tipuri de Înghețată</h2>
+
+<div class="ice-grid">
+
+    <div class="ice-card">
+        <img src="vanch.jpg">
+        <h3>Vanilie</h3>
+        <p>Înghețată clasică, fină și foarte populară.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="brown.jpg">
+        <h3>Ciocolată</h3>
+        <p>Gust intens de cacao, cremoasă și bogată.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="pink.jpg">
+        <h3>Căpșuni</h3>
+        <p>Fructată și răcoritoare, perfectă vara.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="pist1.jpg">
+        <h3>Gelato</h3>
+        <p>Înghețată italiană densă și foarte cremoasă.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="sorbet.jpg">
+        <h3>Sorbet</h3>
+        <p>Fără lapte, făcut din fructe și apă.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="pist2.jpg">
+        <h3>Fistic</h3>
+        <p>Gust fin și ușor sărat, foarte apreciat.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="vegan.jpg">
+        <h3>Vegan</h3>
+        <p>Preparată din lapte vegetal, fără produse animale.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="lowsugar.jpg">
+        <h3>Low sugar</h3>
+        <p>Variantă cu mai puțin zahăr, mai sănătoasă.</p>
+    </div>
+
+    <div class="ice-card">
+        <img src="protein.jpg">
+        <h3>Protein ice cream</h3>
+        <p>Înghețată cu proteine, populară în fitness.</p>
+    </div>
+
+</div>
+
+</section>
+<!-- GALERIE -->
+
+<section id="music">
+
+<h2>Muzica preferata a autorului</h2>
+
+<style>
+.music-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 coloane */
+    gap: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.music-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffd6e8, #d4ffd6);
+    color: #333;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    height: 70px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: 0.3s;
+    border: 2px solid white;
+}
+
+.music-box:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ffb6d9, #b8ffbe);
+}
+</style>
+
+<div class="music-section">
+
+
+
+
+
+
+
+<a class="music-box" href="https://www.youtube.com/results?search_query=V+Love+Me+Again" target="_blank rel=noopener noreferrer">V - Love Me Again</a>
+
+<a class="music-box" href="https://www.youtube.com/results?search_query=V+Slow+Dancing" target="_blank rel=noopener noreferrer">V - Slow Dancing</a>
+
+<a class="music-box" href="https://www.youtube.com/results?search_query=V+Rainy+Days" target="_blank rel=noopener noreferrer">V - Rainy Days</a>
+
+<a class="music-box" href="https://www.youtube.com/results?search_query=V+For+Us" target="_blank rel=noopener noreferrer">V - For Us</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Jungkook+Seven" target="_blank rel=noopener noreferrer">JK - Closer</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Jungkook+Stay+Alive" target="_blank rel=noopener noreferrer">JK - Stay Alive</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Jungkook+Somebody" target="_blank rel=noopener noreferrer">JK - Somebody</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Jungkook+Yes+or+No"target="_blank rel=noopener noreferrer">JK - Yes or No</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Blue"target="_blank rel=noopener noreferrer">BangtanTV - Blue</a>
+
+<a class="music-box"href="https://www.youtube.com/watch?v=62peQdQv4uo"target="_blank rel=noopener noreferrer">V - Fri(end)s</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Coffee"target="_blank rel=noopener noreferrer">BangtanTV - Coffee</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Spring+Day"target="_blank rel=noopener noreferrer">BangtanTV - Spring Day</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+House+of+Cards"target="_blank rel=noopener noreferrer">BangtanTV - House of Cards</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Lie"target="_blank rel=noopener noreferrer">BangtanTV - Lie</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Filter"target="_blank rel=noopener noreferrer">BangtanTV - Filter</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Bangtan+TV+Just+One+Day"target="_blank rel=noopener noreferrer">BangtanTV - Just One Day</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Weeknd+The+Hills"target="_blank rel=noopener noreferrer">The Weeknd - The Hills</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Doja+Cat+Say+So"target="_blank rel=noopener noreferrer">Doja Cat - Say So</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Doja+Cat+Kiss+Me+More"target="_blank rel=noopener noreferrer">Doja Cat - Kiss Me More</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Neighbourhood+The+Beach"target="_blank rel=noopener noreferrer">The Neighbourhood - The Beach</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Neighbourhood+Sweater+Weather"target="_blank rel=noopener noreferrer">The Neighbourhood - Sweater Weather</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Chase+Atlantic+Hairtarget="_blank rel=noopener noreferrer"">Chase Atlantic - Hair</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Chase+Atlantic+Consumetarget="_blank rel=noopener noreferrer"">Chase Atlantic - Consume</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Arctic+Monkeys+Do+I+Wanna+Know"target="_blank rel=noopener noreferrer">Arctic Monkeys - Do I Wanna Know</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Arctic+Monkeys+505"target="_blank rel=noopener noreferrer">Arctic Monkeys - 505</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Arctic+Monkeys+Snap+Out+Of+It"target="_blank rel=noopener noreferrer">Arctic Monkeys - Snap Out of It</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Arctic+Monkeys+Knee+Socks"target="_blank rel=noopener noreferrer">Arctic Monkeys - Knee Socks</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Arctic+Monkeys+Are+You+Mine"target="_blank rel=noopener noreferrer">Arctic Monkeys - Are You Mine</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Neighbourhood+Cry+Baby"target="_blank rel=noopener noreferrer">Cry Baby - The Neighbourhood</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Neighbourhood+Reflections"target="_blank rel=noopener noreferrer">Reflections - The Neighbourhood</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=NewJeans+Attention"target="_blank rel=noopener noreferrer">NewJeans - Attention</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=magnetic"target="_blank rel=noopener noreferrer">Magnetic - Illit</a>
+
+<a class="music-box"href="https://www.youtube.com/watch?v=tbDGl7jEazA"target="_blank rel=noopener noreferrer">Illit - Cherish (my love)</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=YENA+Catch+Catch"target="_blank rel=noopener noreferrer">YENA - Catch Catch</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=The+Neighbourhood+Softcore">Softcore - The Neighbourhood</a>
+
+<a class="music-box"href="https://www.youtube.com/watch?v=aaf2DRllFtc">Нервы - Спать</a>
+
+<a class="music-box"href="https://www.youtube.com/results?search_query=Chris+Isaak+Wicked+Game">Chris Isaak - Wicked Game</a>
+
+<a class="music-box"href="https://www.youtube.com/watch?v=VEZ_Ui6d9AM">Pied Piper - BangtanTV</a>
+
+</div>
+</section>
+
+<footer>
+Proiect despre dulciuri și deserturi 🍩🍫
+</footer>
+
+<script>
+
+    let slideBox = document.getElementById("slideBox");
+let index = 0;
+
+function autoSlide() {
+    if (!slideBox) return;
+
+    index++;
+    if (index > 2) index = 0;
+
+    slideBox.style.transform = "translateX(" + (-index * 100) + "%)";
+}
+
+setInterval(autoSlide, 3000);
+
+
+// mici rotiri la hover cards
+let cards = document.querySelectorAll(".cake-card");
+
+cards.forEach(card => {
+    card.addEventListener("mouseenter", () => {
+        card.style.transform = "translateY(-10px) scale(1.03) rotate(1deg)";
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+    });
+});
+
+
+// ===== INIMIOARE =====
+document.addEventListener("click", function (e) {
+
+    for (let i = 0; i < 2; i++) {
+
+        const heart = document.createElement("div");
+        heart.innerText = "❤";
+
+        heart.style.position = "absolute";
+        heart.style.left = (e.pageX - 10) + "px";
+        heart.style.top = (e.pageY - 10) + "px";
+
+        heart.style.fontSize = "20px";
+        heart.style.pointerEvents = "none";
+
+        const colors = ["#ff4d4d", "#ff66cc", "#ff99cc", "#fff"];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+        const xMove = (Math.random() - 0.5) * 80;
+
+        heart.style.transition = "all 1s ease-out";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.style.transform = `translate(${xMove}px, -120px) scale(1.6)`;
+            heart.style.opacity = "0";
+        }, 10);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    }
+});
+
+
+const canvas = document.getElementById("goldTrail");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let points = [];
+
+let mouse = { x: 0, y: 0 };
+let lastMoveTime = Date.now();
+
+document.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    lastMoveTime = Date.now();
+});
+
+// smoothing (follow effect)
+function animateMouse() {
+    const last = points[points.length - 1];
+
+    if (!last) {
+        points.push({ x: mouse.x, y: mouse.y });
+    } else {
+        points.push({
+            x: last.x + (mouse.x - last.x) * 0.25,
+            y: last.y + (mouse.y - last.y) * 0.25
+        });
+    }
+
+    if (points.length > 35) points.shift();
+
+    draw();
+    requestAnimationFrame(animateMouse);
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 1; i < points.length; i++) {
+
+        const p1 = points[i - 1];
+        const p2 = points[i];
+
+        const t = i / points.length;
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+
+        ctx.strokeStyle = `rgba(255, 215, 0, ${t})`;
+        ctx.lineWidth = 1 + t * 6;
+        ctx.lineCap = "round";
+        ctx.stroke();
+    }
+
+    // fade când te oprești
+    const idleTime = Date.now() - lastMoveTime;
+
+    if (idleTime > 150) {
+        points.shift(); // se "trage înapoi" spre mouse
+    }
+}
+
+animateMouse();
+
+// resize fix
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
